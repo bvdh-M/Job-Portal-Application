@@ -1,0 +1,284 @@
+﻿@model ElevateWorkForceSolutions.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Admin Dashboard</h2>
+                <div class="text-muted">
+                    <i class="fas fa-calendar"></i> @DateTime.Now.ToString("MMMM dd, yyyy")
+                </div>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            }
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        Total Users
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalUsers</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-users fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                        Total Jobs
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalJobs</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-briefcase fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-info shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                        Active Jobs
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.ActiveJobs</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-warning shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                        Total Applications
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalApplications</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-file-alt fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <a href="@Url.Action("Users", "Admin")" class="btn btn-outline-primary btn-block">
+                                        <i class="fas fa-users"></i> Manage Users
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="@Url.Action("Jobs", "Admin")" class="btn btn-outline-success btn-block">
+                                        <i class="fas fa-briefcase"></i> Manage Jobs
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="@Url.Action("Applications", "Admin")" class="btn btn-outline-info btn-block">
+                                        <i class="fas fa-file-alt"></i> View Applications
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="@Url.Action("Create", "Jobs", new { returnUrl = Url.Action("Jobs", "Admin") })" class="btn btn-outline-warning btn-block">
+                                        <i class="fas fa-plus"></i> Add New Job
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="row">
+                <!-- Recent Jobs -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Recent Jobs</h6>
+                            <a href="@Url.Action("Jobs", "Admin")" class="btn btn-sm btn-primary">View All</a>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.RecentJobs != null && Model.RecentJobs.Any())
+                            {
+                            @foreach (var job in Model.RecentJobs)
+                                {
+                            <div class="d-flex align-items-center border-bottom py-2">
+                                <div class="mr-3">
+                                    <div class="icon-circle @(job.IsActive ? "bg-success" : "bg-secondary")">
+                                        <i class="fas fa-briefcase text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="small text-gray-500">@job.PostedDate.ToString("MMM dd, yyyy")</div>
+                                    <strong>@job.Title</strong>
+                                    <div class="small">@job.Company - @job.Location</div>
+                                </div>
+                                <div>
+                                    <span class="badge @(job.IsActive ? "badge-success" : "badge-secondary")">
+                                        @(job.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                </div>
+                            </div>
+                                }
+                            }
+                            else
+                            {
+                            <div class="text-center text-muted py-3">
+                                <i class="fas fa-briefcase fa-2x mb-2"></i>
+                                <p>No jobs found</p>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Applications -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Recent Applications</h6>
+                            <a href="@Url.Action("Applications", "Admin")" class="btn btn-sm btn-primary">View All</a>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.RecentApplications != null && Model.RecentApplications.Any())
+                            {
+                            @foreach (var application in Model.RecentApplications)
+                                {
+                            <div class="d-flex align-items-center border-bottom py-2">
+                                <div class="mr-3">
+                                    <div class="icon-circle bg-info">
+                                        <i class="fas fa-user text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="small text-gray-500">@application.ApplicationDate.ToString("MMM dd, yyyy")</div>
+                                    <strong>@application.ApplicantName</strong>
+                                    <div class="small">Applied for: @application.Job?.Title</div>
+                                </div>
+                                <div>
+                                    <span class="badge badge-info">New</span>
+                                </div>
+                            </div>
+                                }
+                            }
+                            else
+                            {
+                            <div class="text-center text-muted py-3">
+                                <i class="fas fa-file-alt fa-2x mb-2"></i>
+                                <p>No applications found</p>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+
+    .text-gray-800 {
+        color: #5a5c69 !important;
+    }
+
+    .text-gray-300 {
+        color: #dddfeb !important;
+    }
+
+    .text-gray-500 {
+        color: #858796 !important;
+    }
+
+    .icon-circle {
+        height: 2.5rem;
+        width: 2.5rem;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .shadow {
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+    }
+
+    .card {
+        border: 1px solid #e3e6f0;
+    }
+
+    .btn-block {
+        display: block;
+        width: 100%;
+    }
+
+    .badge-success {
+        background-color: #1cc88a;
+    }
+
+    .badge-secondary {
+        background-color: #858796;
+    }
+
+    .badge-info {
+        background-color: #36b9cc;
+    }
+</style>

@@ -1,0 +1,164 @@
+@model ElevateWorkForceSolutions.Models.Job
+@{
+    ViewData["Title"] = "Create New Job";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-plus-circle"></i> Create New Job
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="Title" class="form-label">Job Title *</label>
+                                <input asp-for="Title" class="form-control" placeholder="e.g. Senior Software Developer" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Company" class="form-label">Company *</label>
+                                <input asp-for="Company" class="form-control" placeholder="e.g. Tech Solutions Inc." />
+                                <span asp-validation-for="Company" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Location" class="form-label">Location *</label>
+                                <input asp-for="Location" class="form-control" placeholder="e.g. New York, NY" />
+                                <span asp-validation-for="Location" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="JobType" class="form-label">Job Type *</label>
+                                <select asp-for="JobType" class="form-select">
+                                    <option value="">Select Job Type</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Remote">Remote</option>
+                                </select>
+                                <span asp-validation-for="JobType" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Salary" class="form-label">Salary (Annual)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input asp-for="Salary" class="form-control" placeholder="e.g. 75000" type="number" min="0" />
+                                </div>
+                                <span asp-validation-for="Salary" class="text-danger"></span>
+                                <small class="form-text text-muted">Leave blank if salary is negotiable</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Job Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="8" 
+                                      placeholder="Describe the job responsibilities, requirements, qualifications, and benefits..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <small class="form-text text-muted">Provide a detailed description of the role, requirements, and what you offer.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                                <label asp-for="IsActive" class="form-check-label">
+                                    Publish job immediately
+                                </label>
+                            </div>
+                            <small class="form-text text-muted">Uncheck to save as draft</small>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-controller="Admin" asp-action="Jobs" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to Admin Jobs
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Jobs" asp-action="Index" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to Jobs
+                                </a>
+                            }
+                            <div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Create Job
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Auto-resize textarea
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.querySelector('textarea[asp-for="Description"]');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = this.scrollHeight + 'px';
+                });
+            }
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+    
+    .card-header {
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #5a5c69;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
+    
+    .btn-primary {
+        background-color: #4e73df;
+        border-color: #4e73df;
+    }
+    
+    .btn-primary:hover {
+        background-color: #2e59d9;
+        border-color: #2653d4;
+    }
+    
+    .text-danger {
+        font-size: 0.875em;
+    }
+    
+    .form-text {
+        font-size: 0.8em;
+    }
+</style>

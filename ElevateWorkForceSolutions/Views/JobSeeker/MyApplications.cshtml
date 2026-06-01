@@ -1,0 +1,23 @@
+﻿@model List<JobApplication>
+
+<h2>Jobs You've Applied To</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Job Title</th>
+            <th>Description</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var app in Model)
+        {
+            <tr>
+                <td>@app.Job.Title</td>
+                <td>@app.Job.Description</td>
+                <td>@app.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

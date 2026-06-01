@@ -1,0 +1,44 @@
+@model IEnumerable<ElevateWorkForceSolutions.Models.Job>
+
+@{
+    ViewData["Title"] = "Available Jobs";
+}
+
+<h1>Available Jobs</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Company)</th>
+            <th>@Html.DisplayNameFor(model => model.Description)</th>
+            <th>@Html.DisplayNameFor(model => model.Location)</th>
+            <th>@Html.DisplayNameFor(model => model.Salary)</th>
+            <th>@Html.DisplayNameFor(model => model.JobType)</th>
+            <th>@Html.DisplayNameFor(model => model.PostedDate)</th>
+            <th>Apply</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var job in Model.Where(j => j.IsActive))
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => job.Title)</td>
+                <td>@Html.DisplayFor(modelItem => job.Company)</td>
+                <td>@Html.DisplayFor(modelItem => job.Description)</td>
+                <td>@Html.DisplayFor(modelItem => job.Location)</td>
+                <td>
+                    @(job.Salary > 0 ? $"${job.Salary:N0}" : "Not specified")
+                </td>
+                <td>@Html.DisplayFor(modelItem => job.JobType)</td>
+                <td>@job.PostedDate.ToString("MMM dd, yyyy")</td>
+                <td>
+                    <form asp-controller="JobApplications" asp-action="Apply" method="post" style="display:inline;">
+                        <input type="hidden" name="jobId" value="@job.Id" />
+                        <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

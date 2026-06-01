@@ -18,5 +18,11 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background: #bfbb4e; /* Fallback solid color */
+    background: linear-gradient(90deg, rgba(191, 187, 78, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    margin-bottom: 60px; /* Ensure there's space for footer */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Optional: Customize font family */
 }
+
+

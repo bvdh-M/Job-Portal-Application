@@ -1,0 +1,120 @@
+﻿@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Admin Dashboard</h1>
+    <span class="badge bg-primary">Welcome, @User.Identity?.Name</span>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h4>@Model.TotalUsers</h4>
+                <p>Total Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h4>@Model.TotalJobs</h4>
+                <p>Total Jobs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h4>@Model.ActiveJobs</h4>
+                <p>Active Jobs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h4>@Model.TotalApplications</h4>
+                <p>Applications</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="Users" class="btn btn-primary me-2">Manage Users</a>
+                <a asp-action="Jobs" class="btn btn-success me-2">Manage Jobs</a>
+                <a asp-action="Applications" class="btn btn-info me-2">View Applications</a>
+                <a asp-controller="Jobs" asp-action="Create" class="btn btn-warning">Post New Job</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Jobs</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentJobs.Any())
+                {
+                    @foreach (var job in Model.RecentJobs)
+                    {
+                        <div class="border-bottom pb-2 mb-2">
+                            <h6>@job.Title</h6>
+                            <small class="text-muted">@job.Company - @job.PostedDate.ToString("MMM dd, yyyy")</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No recent jobs</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Applications</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentApplications.Any())
+                {
+                    @foreach (var app in Model.RecentApplications)
+                    {
+                        <div class="border-bottom pb-2 mb-2">
+                            <h6>@app.Job?.Title</h6>
+                            <small class="text-muted">Applied: @app.ApplicationDate.ToString("MMM dd, yyyy")</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No recent applications</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

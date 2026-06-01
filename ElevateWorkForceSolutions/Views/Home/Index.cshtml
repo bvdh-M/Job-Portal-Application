@@ -1,9 +1,256 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Employer Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Welcome to ElevateWorkForce Solution Employer Dashboard</h2>
+                <div class="text-muted">
+                    <i class="fas fa-calendar"></i> @DateTime.Now.ToString("MMMM dd, yyyy")
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <!-- Total Jobs Posted Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        Total Jobs Posted
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">6</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-briefcase fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Jobs Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                        Active Jobs
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">6</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Applicants Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card border-left-info shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                        Total Applicants
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">6</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-user fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Job Listings</h6>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Job Title</th>
+                                        <th>Company</th>
+                                        <th>Location</th>
+                                        <th>Salary</th>
+                                        <th>Applicants</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Display Seeded Jobs -->
+                                    <tr>
+                                        <td>DevOps Engineer</td>
+                                        <td>TechWorld</td>
+                                        <td>Austin, TX</td>
+                                        <td>$150,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Frontend Developer</td>
+                                        <td>Creative Studio</td>
+                                        <td>San Francisco, CA</td>
+                                        <td>$95,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Scientist</td>
+                                        <td>Data Analytics</td>
+                                        <td>New York, NY</td>
+                                        <td>$120,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Marketing Specialist</td>
+                                        <td>Brand Solutions</td>
+                                        <td>Chicago, IL</td>
+                                        <td>$80,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Business Analyst</td>
+                                        <td>Pro Business Group</td>
+                                        <td>Los Angeles, CA</td>
+                                        <td>$90,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Software Engineer</td>
+                                        <td>Innovative Software Solutions</td>
+                                        <td>Seattle, WA</td>
+                                        <td>$105,000</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" href="#">View Applicants</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <a href="#" class="btn btn-outline-primary btn-block">
+                                        <i class="fas fa-users"></i> Manage Users
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="#" class="btn btn-outline-success btn-block">
+                                        <i class="fas fa-briefcase"></i> Manage Jobs
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="#" class="btn btn-outline-info btn-block">
+                                        <i class="fas fa-file-alt"></i> View Applications
+                                    </a>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <a href="#" class="btn btn-outline-warning btn-block">
+                                        <i class="fas fa-plus"></i> Add New Job
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
+<style>
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+
+    .text-gray-800 {
+        color: #5a5c69 !important;
+    }
+
+    .text-gray-300 {
+        color: #dddfeb !important;
+    }
+
+    .text-gray-500 {
+        color: #858796 !important;
+    }
+
+    .icon-circle {
+        height: 2.5rem;
+        width: 2.5rem;
+        border-radius: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .shadow {
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+    }
+
+    .card {
+        border: 1px solid #e3e6f0;
+    }
+
+    .btn-block {
+        display: block;
+        width: 100%;
+    }
+
+    .badge-success {
+        background-color: #1cc88a;
+    }
+
+    .badge-secondary {
+        background-color: #858796;
+    }
+
+    .badge-info {
+        background-color: #36b9cc;
+    }
+</style>
